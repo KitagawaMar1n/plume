@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versionName": "1.0.4",
-  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.4/PlumeBrowser-1.0.4.apk",
-  "notes": "检查更新双源并发。\n\n- jsDelivr 镜像与 GitHub 直连同时请求，取版本号更高的一份\n- 原因：jsDelivr 对分支有约 12 小时缓存，单靠镜像会读到旧清单；直连内容最新但国内常被墙\n- 两个都失败才提示检查失败，并保留失败原因\n\n地址栏搜索建议（1.0.3 起）：本地历史与书签即时命中，Bing 在线补全兜底。",
-  "sha256": "765add5924631217d0030732fcfc6a12eba313c2b6462fe295c2dc7c82a3aab5"
+  "versionCode": 6,
+  "versionName": "1.1.0",
+  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.1.0/PlumeBrowser-1.1.0.apk",
+  "notes": "包名迁移到 `marin.waft`。\n\n- 新包与 1.0.x 属于两个应用，不会覆盖安装，旧包请手动卸载\n- 功能同 1.0.4：地址栏搜索建议、关于页（图标/版本号/邮箱/检查更新）、双源检查更新\n- 内置存储标识同步改为 waft_*，不影响使用",
+  "sha256": "a09e305f38c770d8e81502ebb45d4bf0a44f4ee3c71c7b8feda932f740730a7e"
 }
