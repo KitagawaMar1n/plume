@@ -1,7 +1,7 @@
 name: publish-apk
 
 # 把 apk/ 目录里的新版本自动发布成 Release，并同步根目录的 update.json。
-# 触发条件：向 apk/ 目录推送（拖入 dist/upload/ 里那几个文件即可）。
+# 触发条件：向 apk/ 目录推送（把 dist/upload/ 里那几个文件拖进去即可）。
 
 on:
   push:
@@ -18,21 +18,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 解析版本信息
+      - name: 检查是否有待发布内容
         id: meta
         run: |
           set -e
-          ver=$(sed -n 's/^versionName=//p' apk/release.txt | head -1 | tr -d '[:space:]')
-          code=$(sed -n 's/^versionCode=//p' apk/release.txt | head -1 | tr -d '[:space:]')
-          sha=$(sed -n 's/^sha256=//p' apk/release.txt | head -1 | tr -d '[:space:]')
-          if [ -z "$ver" ] || [ -z "$code" ]; then
-            echo "apk/release.txt 里缺少 versionName 或 versionCode"; exit 1
+          ver=$(sed -n 's/^versionName=//p' apk/release.txt 2>/dev/null | head -1 | tr -d '[:space:]')
+          code=$(sed -n 's/^versionCode=//p' apk/release.txt 2>/dev/null | head -1 | tr -d '[:space:]')
+          sha=$(sed -n 's/^sha256=//p' apk/release.txt 2>/dev/null | head -1 | tr -d '[:space:]')
+          if [ -n "$ver" ] && [ -n "$code" ] && { [ -f "apk/PlumeBrowser-$ver.apk" ] || [ -f apk/source-url.txt ]; }; then
+            echo "has=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has=false" >> "$GITHUB_OUTPUT"
+            echo "没有待发布的安装包，跳过（需要有 apk/PlumeBrowser-x.y.z.apk 或 apk/source-url.txt）"
           fi
           echo "ver=$ver" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - name: 取得安装包
+        if: steps.meta.outputs.has == 'true'
         env:
           VER: ${{ steps.meta.outputs.ver }}
           SHA: ${{ steps.meta.outputs.sha }}
@@ -41,11 +45,9 @@ jobs:
           name="PlumeBrowser-$VER.apk"
           if [ -f "apk/$name" ]; then
             cp "apk/$name" "$name"
-          elif [ -f apk/source-url.txt ]; then
+          else
             url=$(tr -d '\r\n' < apk/source-url.txt)
             curl -fsSL --max-time 300 -o "$name" "$url"
-          else
-            echo "apk/ 里既没有 $name，也没有 source-url.txt"; exit 1
           fi
           ls -l "$name"
           if [ -n "$SHA" ]; then
@@ -53,6 +55,7 @@ jobs:
           fi
 
       - name: 发布 Release
+        if: steps.meta.outputs.has == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VER: ${{ steps.meta.outputs.ver }}
@@ -74,6 +77,7 @@ jobs:
           fi
 
       - name: 同步 update.json
+        if: steps.meta.outputs.has == 'true'
         env:
           VER: ${{ steps.meta.outputs.ver }}
           CODE: ${{ steps.meta.outputs.code }}
