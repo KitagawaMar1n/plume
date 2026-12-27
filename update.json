@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.1/PlumeBrowser-1.0.1.apk",
-  "notes": "关于页上线：应用图标、版本号、联系邮箱与检查更新；图标与主题图标同步更新。",
-  "sha256": "47e9a62b436d50176fb42e4f6b5f96dcfe04996b0e568bbbca216d37fa85c759"
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.2/PlumeBrowser-1.0.2.apk",
+  "notes": "发版流程验证版。\n\n- 与 1.0.1 功能一致，仅版本号递增，用于验证自动发布与检查更新链路\n- 关于页可查看版本号、联系邮箱与检查更新\n\n安装前请确认包名一致；已安装旧版的用户可直接在应用内升级。",
+  "sha256": "6ff513580efb7126c7f15340e17166912b29d93b95b0e9ea06f8e8d7dd5b52c4"
 }
