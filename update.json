@@ -1,7 +1,7 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
-  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.3/PlumeBrowser-1.0.3.apk",
-  "notes": "地址栏搜索建议上线。\n\n- 输入时即时匹配本机历史与书签，最多三条，右侧显示域名\n- 在线补全走 Bing 接口，失败自动降级为只显示本地命中\n- 点任意一条直接进入页面或发起搜索\n\n顺便把检查更新的默认地址换成了 jsDelivr 镜像（国内可达），镜像不可用时自动回退 GitHub 直连。",
-  "sha256": "7f62c56efe25884084605b0a75fc26123b323f75343227a49d2fd09878eacef3"
+  "versionCode": 5,
+  "versionName": "1.0.4",
+  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.4/PlumeBrowser-1.0.4.apk",
+  "notes": "检查更新双源并发。\n\n- jsDelivr 镜像与 GitHub 直连同时请求，取版本号更高的一份\n- 原因：jsDelivr 对分支有约 12 小时缓存，单靠镜像会读到旧清单；直连内容最新但国内常被墙\n- 两个都失败才提示检查失败，并保留失败原因\n\n地址栏搜索建议（1.0.3 起）：本地历史与书签即时命中，Bing 在线补全兜底。",
+  "sha256": "765add5924631217d0030732fcfc6a12eba313c2b6462fe295c2dc7c82a3aab5"
 }
