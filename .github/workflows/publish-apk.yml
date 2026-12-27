@@ -1,0 +1,32 @@
+name: publish-apk
+
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-apk.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch APK
+        run: |
+          set -e
+          for u in "https://aka.doubaocdn.com/s/meRByV1044" "https://aka.doubaocdn.com/s/W1a2r24MX9"; do
+            echo "try $u"
+            if curl -fsSL --max-time 180 -o PlumeBrowser-1.0.1.apk "$u"; then break; fi
+          done
+          ls -l PlumeBrowser-1.0.1.apk
+          echo "47e9a62b436d50176fb42e4f6b5f96dcfe04996b0e568bbbca216d37fa85c759  PlumeBrowser-1.0.1.apk" | sha256sum -c -
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v1.0.1 PlumeBrowser-1.0.1.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "羽览 1.0.1" \
+            --notes "关于页上线：应用图标、版本号、联系邮箱与检查更新；图标与主题图标同步更新。"
+          gh release view v1.0.1 --repo "$GITHUB_REPOSITORY"
