@@ -1,7 +1,7 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.2/PlumeBrowser-1.0.2.apk",
-  "notes": "发版流程验证版。\n\n- 与 1.0.1 功能一致，仅版本号递增，用于验证自动发布与检查更新链路\n- 关于页可查看版本号、联系邮箱与检查更新\n\n安装前请确认包名一致；已安装旧版的用户可直接在应用内升级。",
-  "sha256": "6ff513580efb7126c7f15340e17166912b29d93b95b0e9ea06f8e8d7dd5b52c4"
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.0.3/PlumeBrowser-1.0.3.apk",
+  "notes": "地址栏搜索建议上线。\n\n- 输入时即时匹配本机历史与书签，最多三条，右侧显示域名\n- 在线补全走 Bing 接口，失败自动降级为只显示本地命中\n- 点任意一条直接进入页面或发起搜索\n\n顺便把检查更新的默认地址换成了 jsDelivr 镜像（国内可达），镜像不可用时自动回退 GitHub 直连。",
+  "sha256": "7f62c56efe25884084605b0a75fc26123b323f75343227a49d2fd09878eacef3"
 }
