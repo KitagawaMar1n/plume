@@ -1,0 +1,92 @@
+name: publish-apk
+
+# 把 apk/ 目录里的新版本自动发布成 Release，并同步根目录的 update.json。
+# 触发条件：向 apk/ 目录推送（拖入 dist/upload/ 里那几个文件即可）。
+
+on:
+  push:
+    paths:
+      - 'apk/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 解析版本信息
+        id: meta
+        run: |
+          set -e
+          ver=$(sed -n 's/^versionName=//p' apk/release.txt | head -1 | tr -d '[:space:]')
+          code=$(sed -n 's/^versionCode=//p' apk/release.txt | head -1 | tr -d '[:space:]')
+          sha=$(sed -n 's/^sha256=//p' apk/release.txt | head -1 | tr -d '[:space:]')
+          if [ -z "$ver" ] || [ -z "$code" ]; then
+            echo "apk/release.txt 里缺少 versionName 或 versionCode"; exit 1
+          fi
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: 取得安装包
+        env:
+          VER: ${{ steps.meta.outputs.ver }}
+          SHA: ${{ steps.meta.outputs.sha }}
+        run: |
+          set -e
+          name="PlumeBrowser-$VER.apk"
+          if [ -f "apk/$name" ]; then
+            cp "apk/$name" "$name"
+          elif [ -f apk/source-url.txt ]; then
+            url=$(tr -d '\r\n' < apk/source-url.txt)
+            curl -fsSL --max-time 300 -o "$name" "$url"
+          else
+            echo "apk/ 里既没有 $name，也没有 source-url.txt"; exit 1
+          fi
+          ls -l "$name"
+          if [ -n "$SHA" ]; then
+            echo "$SHA  $name" | sha256sum -c -
+          fi
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VER: ${{ steps.meta.outputs.ver }}
+        run: |
+          set -e
+          name="PlumeBrowser-$VER.apk"
+          tag="v$VER"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $tag 已存在，覆盖资产"
+            gh release upload "$tag" "$name" --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            if [ -f apk/notes.md ]; then
+              gh release create "$tag" "$name" --repo "$GITHUB_REPOSITORY" \
+                --title "羽览 $VER" --notes-file apk/notes.md
+            else
+              gh release create "$tag" "$name" --repo "$GITHUB_REPOSITORY" \
+                --title "羽览 $VER" --notes "羽览 $VER"
+            fi
+          fi
+
+      - name: 同步 update.json
+        env:
+          VER: ${{ steps.meta.outputs.ver }}
+          CODE: ${{ steps.meta.outputs.code }}
+          SHA: ${{ steps.meta.outputs.sha }}
+        run: |
+          set -e
+          python3 scripts/update_manifest.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add update.json
+          if git diff --cached --quiet; then
+            echo "清单没有变化"
+          else
+            git commit -m "更新清单到 $VER（$CODE）"
+            git push origin "HEAD:main"
+          fi
