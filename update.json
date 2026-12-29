@@ -1,7 +1,7 @@
 {
-  "versionCode": 7,
-  "versionName": "1.2.0",
-  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.2.0/PlumeBrowser-1.2.0.apk",
-  "notes": "应用名改为 **Waft**。\n\n- 包名仍为 `marin.waft`，可以直接覆盖安装 1.1.0，无需卸载\n- 桌面名称、主页品牌字、关于页标题、更新通知与安装提示全部改为 Waft\n- 主页品牌字字距收紧（0.12 → 0.04），更像一个词而不是四个字母\n- 功能与 1.1.0 一致",
-  "sha256": "08191bee4fbc258abade34c8cde3562e35df3d5d53c7e52ba1b9be35c91bb0c5"
+  "versionCode": 8,
+  "versionName": "1.3.0",
+  "apkUrl": "https://github.com/KitagawaMar1n/plume/releases/download/v1.3.0/PlumeBrowser-1.3.0.apk",
+  "notes": "补齐大量浏览器功能：文件上传、网站权限弹窗、独立进程真无痕窗口、页内查找、阅读模式、整页翻译、元素隐藏、离线保存、媒体嗅探、用户脚本、下载暂停/续传、扫码、证书查看、逐站点设置、加密备份、书签文件夹与导入导出、favicon、主页背景与快捷站点自定义、主题三态、跟随系统字体、朗读页面等",
+  "sha256": "a9d23951546e436e15b0522b6011938891bc4ed2caba2bd46ca4490f59f56427"
 }
