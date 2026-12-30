@@ -1,3 +1,3 @@
-versionName=1.3.0
-versionCode=8
-sha256=a9d23951546e436e15b0522b6011938891bc4ed2caba2bd46ca4490f59f56427
+versionName=1.4.0
+versionCode=9
+sha256=3a49c9dbda0ed8d118cf00b8d8bc6e42febef5d2ef72465357e24e5495f4d238
